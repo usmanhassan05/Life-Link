@@ -1,0 +1,11 @@
+{
+  "name": "lifelink-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LifeLink - Emergency Blood Request & Donor Matching Platform",
+  "scripts": {
+    "server": "npm --prefix server run dev",
+    "server:start": "npm --prefix server start",
+    "client": "npm --prefix client run dev"
+  }
+}

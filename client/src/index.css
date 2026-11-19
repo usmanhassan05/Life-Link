@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "react-toastify/dist/ReactToastify.css";
+
+/* Accent Palettes using CSS Custom Properties */
+:root {
+  --primary-50: #fef2f2;
+  --primary-100: #fee2e2;
+  --primary-200: #fecaca;
+  --primary-300: #fca5a5;
+  --primary-400: #f87171;
+  --primary-500: #ef4444;
+  --primary-600: #dc2626; /* Crimson Red Default */
+  --primary-700: #b91c1c;
+  --primary-800: #991b1b;
+  --primary-900: #7f1d1d;
+  --primary-950: #450a0a;
+}
+
+[data-accent="emerald"] {
+  --primary-50: #ecfdf5;
+  --primary-100: #d1fae5;
+  --primary-200: #a7f3d0;
+  --primary-300: #6ee7b7;
+  --primary-400: #34d399;
+  --primary-500: #10b981;
+  --primary-600: #059669; /* Vital Emerald */
+  --primary-700: #047857;
+  --primary-800: #065f46;
+  --primary-900: #064e3b;
+  --primary-950: #022c22;
+}
+
+[data-accent="blue"] {
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb; /* Clinical Royal Blue */
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+  --primary-950: #172554;
+}
+
+[data-accent="violet"] {
+  --primary-50: #f5f3ff;
+  --primary-100: #ede9fe;
+  --primary-200: #ddd6fe;
+  --primary-300: #c4b5fd;
+  --primary-400: #a78bfa;
+  --primary-500: #8b5cf6;
+  --primary-600: #7c3aed; /* Amethyst Violet */
+  --primary-700: #6d28d9;
+  --primary-800: #5b21b6;
+  --primary-900: #4c1d95;
+  --primary-950: #2e1065;
+}
+
+/* Dynamic Brand Utility Bindings */
+.bg-brand-50 { background-color: var(--primary-50); }
+.bg-brand-100 { background-color: var(--primary-100); }
+.bg-brand-200 { background-color: var(--primary-200); }
+.bg-brand-500 { background-color: var(--primary-500); }
+.bg-brand-600 { background-color: var(--primary-600); }
+.bg-brand-700 { background-color: var(--primary-700); }
+.bg-brand-800 { background-color: var(--primary-800); }
+.bg-brand-900 { background-color: var(--primary-900); }
+.bg-brand-950 { background-color: var(--primary-950); }
+
+.text-brand-300 { color: var(--primary-300); }
+.text-brand-400 { color: var(--primary-400); }
+.text-brand-500 { color: var(--primary-500); }
+.text-brand-600 { color: var(--primary-600); }
+.text-brand-700 { color: var(--primary-700); }
+
+.border-brand-200 { border-color: var(--primary-200); }
+.border-brand-300 { border-color: var(--primary-300); }
+.border-brand-600 { border-color: var(--primary-600); }
+.border-brand-800 { border-color: var(--primary-800); }
+.border-brand-900 { border-color: var(--primary-900); }
+
+/* Universal Pointer Cursor & Interactive Feel */
+button:not(:disabled),
+select,
+summary,
+[role="button"],
+a,
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  cursor: pointer !important;
+}
+
+button:disabled {
+  cursor: not-allowed !important;
+}
+
+/* Premium Hover Micro-Interactions */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+}
+
+.hover-glow {
+  transition: all 0.25s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px -3px var(--primary-500);
+}
+
+/* Custom Interactive Card Styles */
+.interactive-card {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.interactive-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-400) !important;
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--primary-500);
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200;
+  }
+}
+
+/* Interactive Floating Glows */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
+
+/* Leaflet Map Fixes */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  z-index: 10;
+}
