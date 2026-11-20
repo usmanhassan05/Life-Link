@@ -74,13 +74,13 @@ const InteractiveBloodMatrix = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <Badge variant="blood" dot className="mb-2">
-            Interactive Compatibility Simulator
+            Blood Compatibility
           </Badge>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Who Can You Help?
+            Blood Type Compatibility
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Click on any blood group below to see instant reciprocal match indicators.
+            Select a blood type to view compatible donor and recipient groups.
           </p>
         </div>
 

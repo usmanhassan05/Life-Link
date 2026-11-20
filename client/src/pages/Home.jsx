@@ -35,21 +35,21 @@ const STEPS = [
   {
     step: '01',
     title: 'Post Emergency Request',
-    desc: 'Specify the needed blood group, patient hospital, units, and urgency level in under 60 seconds.',
+    desc: 'Specify the blood group, hospital, units needed, and urgency level.',
     icon: BellRing,
     color: 'from-brand-600 to-rose-600'
   },
   {
     step: '02',
-    title: 'Geospatial Smart Match',
-    desc: 'LifeLink’s proximity algorithm instantly pings all compatible, eligible donors within a 50km radius via real-time socket alerts & email.',
+    title: 'Geospatial Matching',
+    desc: 'LifeLink alerts eligible donors within 50 km who match the patient’s blood group.',
     icon: Zap,
     color: 'from-amber-500 to-orange-600'
   },
   {
     step: '03',
     title: 'Donor Accepts & Connects',
-    desc: 'Once a verified donor accepts, private contact details are unlocked. Coordinate arrival and save a human life.',
+    desc: 'When a donor accepts, both parties receive direct phone numbers to coordinate arrival.',
     icon: HeartHandshake,
     color: 'from-emerald-600 to-teal-600'
   }
@@ -57,19 +57,19 @@ const STEPS = [
 
 const TESTIMONIALS = [
   {
-    quote: "My mother required O- blood urgently during surgery at Aga Khan Hospital. Within 12 minutes of posting on LifeLink, two donors accepted. Truly life-saving platform.",
+    quote: "My mother needed O- blood during surgery at Aga Khan Hospital. Within 12 minutes of posting on LifeLink, two donors accepted and arrived at the hospital within the hour.",
     author: "Zainab Malik",
     location: "Karachi",
     role: "Patient Family"
   },
   {
-    quote: "I have donated blood 4 times through LifeLink. The real-time notification tells me exactly when someone in my city is in urgent need. The 90-day cooldown tracker keeps me healthy.",
+    quote: "I have donated blood 4 times through LifeLink. The real-time notification tells me exactly when someone in my city needs my blood type. The 90-day cooldown tracker keeps me healthy.",
     author: "Hamza Ahmed",
     location: "Lahore",
     role: "Regular O+ Donor"
   },
   {
-    quote: "As an emergency trauma ER doctor, speed is everything. LifeLink replaces chaotic social media forwarding with verified, structured, geospatial donor coordination.",
+    quote: "In trauma emergencies, speed is everything. LifeLink replaces chaotic social media forwards with structured, verified donor coordination.",
     author: "Dr. Farhan Qureshi",
     location: "Islamabad",
     role: "Trauma Specialist"
@@ -107,7 +107,7 @@ const Home = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-900 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-6 shadow-sm"
           >
             <span className="w-2 h-2 rounded-full bg-brand-600 animate-ping" />
-            <span>24/7 Real-Time Emergency Blood Dispatch Network</span>
+            <span>Real-Time Emergency Blood Dispatch Network</span>
           </motion.div>
 
           {/* Headline */}
@@ -117,7 +117,7 @@ const Home = () => {
             transition={{ delay: 0.1 }}
             className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.1] max-w-4xl mx-auto"
           >
-            Find a Blood Donor in <span className="text-brand-600">Minutes</span>, Not Hours.
+            Find Compatible Blood Donors <span className="text-brand-600">Nearby</span> in Minutes.
           </motion.h1>
 
           {/* Subtitle */}
@@ -127,7 +127,7 @@ const Home = () => {
             transition={{ delay: 0.2 }}
             className="text-slate-600 dark:text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto mt-6 leading-relaxed"
           >
-            LifeLink bridges the critical gap between patients in emergency need and voluntary donors. Geospatial matching, real-time alerts, and verified safety.
+            Post an emergency blood request to alert voluntary donors within 50 km. Coordinate directly once a donor accepts.
           </motion.p>
 
           {/* Hero Quick Search Bar */}
@@ -260,13 +260,13 @@ const Home = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <Badge variant="blood" dot className="mb-3">
-            Streamlined Emergency Workflow
+            How It Works
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             How LifeLink Works
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
-            Engineered for high-stakes medical emergencies where every second determines an outcome.
+            From request submission to donor arrival in three simple steps.
           </p>
         </div>
 
@@ -351,13 +351,13 @@ const Home = () => {
         <div className="bg-gradient-to-br from-brand-900 via-brand-700 to-slate-900 rounded-3xl p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl">
           <div className="relative z-10 max-w-2xl space-y-4">
             <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
-              Ready to make a difference?
+              Voluntary Blood Donation
             </span>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-              One Donation Can Save Up to 3 Lives.
+              One Blood Donation Can Save Up to Three Lives.
             </h2>
             <p className="text-brand-100 text-sm leading-relaxed">
-              Join thousands of everyday heroes on LifeLink. Toggle your availability when convenient, receive alerts only when someone compatible is in need, and protect lives.
+              Register as a donor in your city. Turn alerts on or off whenever you need, and only receive notifications when a compatible patient is nearby.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-3">

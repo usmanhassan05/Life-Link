@@ -170,7 +170,7 @@ const DonorDashboard = () => {
                 </span>
               ) : (
                 <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> 100% Eligible to Donate Today
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Eligible to Donate Today
                 </span>
               )}
             </div>

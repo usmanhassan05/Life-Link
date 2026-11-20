@@ -109,17 +109,17 @@ const Register = () => {
 
         <div className="relative z-10 space-y-6">
           <span className="inline-block px-3 py-1 rounded-full bg-brand-500/30 border border-brand-400/40 text-xs font-semibold uppercase tracking-wider">
-            Join the Lifesaver Community
+            Create Account
           </span>
           <h1 className="text-3xl xl:text-4xl font-extrabold tracking-tight leading-snug">
             {role === 'donor'
-              ? 'Become a Hero in Someone’s Darkest Hour.'
-              : 'Emergency Blood Support at Your Fingertips.'}
+              ? 'Register as a Blood Donor'
+              : 'Request Emergency Blood'}
           </h1>
           <p className="text-brand-100 text-sm leading-relaxed">
             {role === 'donor'
-              ? 'Sign up as an active voluntary donor. You will only be alerted when someone compatible in your city is in urgent need. Toggle availability anytime.'
-              : 'Post immediate verified blood requests. Our proximity matching engine instantly alerts compatible donors across your area in real-time.'}
+              ? 'Sign up to receive alerts when a patient in your city needs your blood type. Your phone number remains private until you accept.'
+              : 'Post a request with hospital details, units needed, and urgency level to notify nearby donors.'}
           </p>
 
           <div className="space-y-3 pt-4 border-t border-white/10 text-xs text-brand-100">

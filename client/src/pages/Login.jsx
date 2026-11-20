@@ -67,13 +67,13 @@ const Login = () => {
             transition={{ duration: 0.5 }}
           >
             <span className="inline-block px-3 py-1 rounded-full bg-brand-500/30 border border-brand-400/40 text-xs font-semibold uppercase tracking-wider mb-4">
-              Real-Time Emergency Network
+              Emergency Donor Network
             </span>
             <h1 className="text-4xl font-extrabold tracking-tight leading-tight">
-              Every Drop Counts. Every Second Matters.
+              Direct Blood Donor Coordination
             </h1>
             <p className="text-brand-100 text-sm mt-3 leading-relaxed">
-              Connect directly with verified voluntary blood donors and emergency requests in your city. Real-time matching, privacy-first contact reveal.
+              Log in to manage your blood requests, respond to emergency alerts, and update your donor availability.
             </p>
           </motion.div>
 

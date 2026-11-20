@@ -68,13 +68,13 @@ const DonorEligibilityQuiz = () => {
           <div>
             {/* Header */}
             <Badge variant="blood" dot className="mb-3">
-              Interactive 60-Second Check
+              Eligibility Screening
             </Badge>
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
               Can You Donate Blood Today?
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 mb-6">
-              Answer 4 quick medical wellness questions to verify your immediate donor eligibility.
+              Answer four medical questions to check if you are eligible to donate.
             </p>
 
             {/* Progress Bar */}
@@ -142,10 +142,10 @@ const DonorEligibilityQuiz = () => {
                   <Award className="w-8 h-8" />
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-black text-white">
-                  You Are 100% Eligible to Donate!
+                  You Meet the Donor Eligibility Criteria
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                  Congratulations! You meet all health and safety criteria to donate blood and potentially save up to 3 human lives today.
+                  You meet the standard age, weight, and cooldown requirements to donate blood safely.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">

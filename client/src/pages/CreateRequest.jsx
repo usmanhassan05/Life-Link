@@ -156,7 +156,7 @@ const CreateRequest = () => {
           Create Emergency Blood Request
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Our real-time proximity engine immediately matches compatible donors within your hospital's radius and dispatches live alerts.
+          Enter patient and hospital details to alert compatible donors within 50 km.
         </p>
       </div>
 

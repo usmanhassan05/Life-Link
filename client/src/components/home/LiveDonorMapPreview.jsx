@@ -24,13 +24,13 @@ const LiveDonorMapPreview = () => {
         <div className="w-full lg:w-1/2 space-y-5">
           <div>
             <Badge variant="success" dot className="mb-2">
-              Geospatial Dispatch Network
+              City Coverage
             </Badge>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Real-Time City Radar
+              Donor Availability by City
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Select your city to preview local voluntary donor density and live emergency coverage.
+              Select a city to check registered donors and active emergency requests.
             </p>
           </div>
 

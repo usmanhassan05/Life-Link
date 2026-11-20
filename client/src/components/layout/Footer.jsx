@@ -34,7 +34,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Empowering communities with real-time geospatial blood matching and emergency response. Bridging the gap between donors and patients when seconds matter most.
+              Direct blood donor matching for hospital emergencies. Connects patients with voluntary donors by city and blood type.
             </p>
             <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -114,7 +114,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-slate-200 dark:border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} LifeLink Platform. Built for humanity.</p>
+          <p>© {new Date().getFullYear()} LifeLink. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span className="hover:underline cursor-pointer">Privacy Policy</span>
             <span className="hover:underline cursor-pointer">Terms of Service</span>
