@@ -60,12 +60,12 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/requests/create" className="hover:text-brand-600 transition-colors">
-                  Post Blood Ticket
+                  Request Blood
                 </Link>
               </li>
               <li>
                 <Link to="/register" className="hover:text-brand-600 transition-colors">
-                  Become a Voluntary Donor
+                  Register as Donor
                 </Link>
               </li>
             </ul>

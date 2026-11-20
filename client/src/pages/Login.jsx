@@ -174,12 +174,9 @@ const Login = () => {
           </form>
 
           {/* Demo Admin & User Shortcut Pill */}
-          <div className="p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs space-y-1">
-            <p className="font-semibold text-slate-700 dark:text-slate-300">
-              💡 Quick Testing Tip:
-            </p>
-            <p className="text-slate-500 dark:text-slate-400">
-              New to LifeLink? Create an account in 10 seconds or use the register link below!
+          <div className="p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl text-xs">
+            <p className="text-slate-600 dark:text-slate-400">
+              Need an account? Register below to start donating or requesting blood.
             </p>
           </div>
 

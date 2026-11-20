@@ -174,22 +174,22 @@ const CreateRequest = () => {
                   key={u.level}
                   type="button"
                   onClick={() => setUrgency(u.level)}
-                  className={`p-4 rounded-2xl border-2 text-left cursor-pointer transition-all hover:scale-[1.02] active:scale-95 ${
+                  className={`p-3.5 sm:p-4 rounded-xl border text-left cursor-pointer transition-all ${
                     isSelected
-                      ? `${u.color} shadow-md ring-2 ring-brand-500/20`
+                      ? `${u.color} shadow-xs ring-2 ring-brand-500/20`
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-extrabold text-sm">{u.title}</span>
+                    <span className="font-bold text-sm tracking-tight">{u.title}</span>
                     <span
-                      className={`w-2.5 h-2.5 rounded-full ${
-                        u.level === 'critical' ? 'bg-rose-600 animate-ping' :
+                      className={`w-2 h-2 rounded-full ${
+                        u.level === 'critical' ? 'bg-rose-600' :
                         u.level === 'urgent' ? 'bg-amber-500' : 'bg-sky-500'
                       }`}
                     />
                   </div>
-                  <p className="text-xs opacity-80 leading-relaxed">{u.desc}</p>
+                  <p className="text-xs opacity-75 leading-relaxed">{u.desc}</p>
                 </button>
               );
             })}

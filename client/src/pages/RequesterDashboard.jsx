@@ -80,7 +80,7 @@ const RequesterDashboard = () => {
       </div>
 
       {/* Metrics Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {[
           { value: requests.length, label: 'Total Tickets Posted', color: 'text-slate-900 dark:text-white' },
           { value: openCount, label: 'Active Open Tickets', color: 'text-brand-600' },
@@ -89,12 +89,12 @@ const RequesterDashboard = () => {
         ].map((stat, i) => (
           <motion.div
             key={i}
-            whileHover={{ y: -4, scale: 1.02 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className="p-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 text-center cursor-default transition-shadow"
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.15 }}
+            className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-all"
           >
-            <p className={`text-3xl font-black ${stat.color}`}>{stat.value}</p>
-            <p className="text-xs text-slate-500 font-medium mt-1">{stat.label}</p>
+            <p className={`text-2xl sm:text-3xl font-extrabold ${stat.color}`}>{stat.value}</p>
+            <p className="text-xs text-slate-500 font-medium mt-0.5">{stat.label}</p>
           </motion.div>
         ))}
       </div>
@@ -127,17 +127,17 @@ const RequesterDashboard = () => {
             {requests.map((req) => (
               <motion.div
                 key={req._id}
-                whileHover={{ y: -3, scale: 1.005 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all cursor-default"
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.15 }}
+                className="p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-default"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-600 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-brand-500/25 shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-brand-600 text-white font-bold text-xl flex items-center justify-center shadow-xs shrink-0">
                     {req.bloodGroup}
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                      <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                         {req.patientName}
                       </h4>
                       <Badge variant={req.urgency} size="sm" dot>
@@ -154,7 +154,7 @@ const RequesterDashboard = () => {
                       </Badge>
                     </div>
 
-                    <p className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-3">
+                    <p className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-2.5">
                       <span>🏥 {req.hospital}, {req.city}</span>
                       <span>•</span>
                       <span>{req.unitsNeeded} Units</span>
@@ -162,8 +162,8 @@ const RequesterDashboard = () => {
                       <span>Needed: {new Date(req.neededBy).toLocaleDateString()}</span>
                     </p>
 
-                    <div className="mt-3 flex items-center gap-2">
-                      <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-900">
+                    <div className="mt-2.5 flex items-center gap-2">
+                      <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-900">
                         ● {req.acceptedCount || 0} Donors Accepted (Phone Numbers Available)
                       </span>
                     </div>
@@ -172,8 +172,8 @@ const RequesterDashboard = () => {
 
                 <div className="flex items-center gap-3">
                   <Link to={`/requests/${req._id}`}>
-                    <Button size="md" variant="primary" icon={ArrowRight}>
-                      View Responses & Contacts
+                    <Button size="sm" variant="primary" icon={ArrowRight}>
+                      View Responses
                     </Button>
                   </Link>
                 </div>

@@ -40,14 +40,14 @@ const Input = forwardRef(({
           id={inputId}
           name={name}
           type={effectiveType}
-          className={`w-full rounded-xl border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm transition-colors duration-150 py-2.5 
+          className={`w-full rounded-xl border bg-white dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 text-sm transition-all duration-150 py-2.5 
             ${Icon ? 'pl-10' : 'pl-3.5'} 
             ${isPassword ? 'pr-10' : 'pr-3.5'} 
             ${error
-              ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-              : 'border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
+              ? 'border-rose-500 focus:border-rose-500 focus:ring-3 focus:ring-rose-500/15'
+              : 'border-slate-200 dark:border-slate-800 focus:border-brand-500 focus:ring-3 focus:ring-brand-500/15'
             }
-            focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 ${className}`}
+            focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-2xs ${className}`}
           {...props}
         />
 

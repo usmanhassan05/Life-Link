@@ -137,20 +137,20 @@ const DonorDashboard = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* 1. Profile & Status Header */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* User Info */}
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-brand-600 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-brand-500/25 shrink-0">
+            <div className="w-14 h-14 rounded-xl bg-brand-600 text-white font-bold text-xl flex items-center justify-center shadow-xs shrink-0">
               {profile?.bloodGroup || user?.bloodGroup || 'O+'}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-black text-slate-900 dark:text-white">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                   {profile?.name || user?.name}
                 </h1>
                 <Badge variant="blood" size="sm">
-                  Verified Donor
+                  Registered Donor
                 </Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -160,29 +160,29 @@ const DonorDashboard = () => {
           </div>
 
           {/* Interactive Availability Switch & Cooldown Status */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* 90-Day Cooldown Pill */}
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs hover:border-slate-400 transition-colors">
+            <div className="p-2.5 sm:p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 text-xs transition-colors">
               <span className="text-slate-400 block font-medium">Medical Eligibility:</span>
               {profile?.daysUntilNextDonation > 0 ? (
-                <span className="font-bold text-amber-500">
-                  ⏳ {profile.daysUntilNextDonation} days left in 90-day cooldown
+                <span className="font-semibold text-amber-500">
+                  ⏳ {profile.daysUntilNextDonation} days left in cooldown
                 </span>
               ) : (
-                <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Eligible to Donate Today
                 </span>
               )}
             </div>
 
             {/* Availability Toggle Switch */}
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center gap-3 hover:border-brand-300 transition-colors">
+            <div className="p-2.5 sm:p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center gap-3 transition-colors">
               <div>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                  Standby Status
+                <span className="text-xs font-semibold text-slate-900 dark:text-white block">
+                  Availability
                 </span>
                 <span className="text-[11px] text-slate-400">
-                  {profile?.isAvailable ? 'Receiving emergency alerts' : 'Alerts paused'}
+                  {profile?.isAvailable ? 'Available for requests' : 'Alerts paused'}
                 </span>
               </div>
 
@@ -190,13 +190,13 @@ const DonorDashboard = () => {
                 type="button"
                 onClick={handleToggleAvailability}
                 disabled={togglingAvailability}
-                className={`w-12 h-6 rounded-full transition-all relative focus:outline-none cursor-pointer hover:scale-105 active:scale-95 ${
-                  profile?.isAvailable ? 'bg-emerald-500 shadow-sm shadow-emerald-500/30' : 'bg-slate-300 dark:bg-slate-700'
+                className={`w-11 h-6 rounded-full transition-all relative focus:outline-none cursor-pointer ${
+                  profile?.isAvailable ? 'bg-emerald-500 shadow-2xs' : 'bg-slate-300 dark:bg-slate-700'
                 }`}
               >
                 <span
                   className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${
-                    profile?.isAvailable ? 'left-7' : 'left-1'
+                    profile?.isAvailable ? 'left-6' : 'left-1'
                   }`}
                 />
               </button>
@@ -206,24 +206,22 @@ const DonorDashboard = () => {
       </div>
 
       {/* 2. Metrics Bar */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm text-center hover-lift cursor-pointer">
-          <p className="text-3xl font-black text-brand-600">{acceptedResponses.length}</p>
-          <p className="text-xs text-slate-500 font-medium mt-1">Accepted Requests</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
+          <p className="text-2xl sm:text-3xl font-extrabold text-brand-600">{acceptedResponses.length}</p>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">Accepted Requests</p>
         </div>
-        <div className="p-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm text-center hover-lift cursor-pointer">
-          <p className="text-3xl font-black text-emerald-600">{acceptedResponses.length * 3}</p>
-          <p className="text-xs text-slate-500 font-medium mt-1">Potential Lives Saved</p>
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
+          <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600">{acceptedResponses.length * 3}</p>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">Donation Impact</p>
         </div>
-        <div className="p-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm text-center hover-lift cursor-pointer">
-          <p className="text-3xl font-black text-slate-900 dark:text-white">{matchingAlerts.length}</p>
-          <p className="text-xs text-slate-500 font-medium mt-1">Live City Alerts</p>
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
+          <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{matchingAlerts.length}</p>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">Live City Alerts</p>
         </div>
-        <div className="p-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm text-center hover-lift cursor-pointer">
-          <p className="text-3xl font-black text-amber-500">
-            {profile?.lastDonationDate ? new Date(profile.lastDonationDate).toLocaleDateString() : 'Never'}
-          </p>
-          <p className="text-xs text-slate-500 font-medium mt-1">Last Donation Date</p>
+        <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
+          <p className="text-2xl sm:text-3xl font-extrabold text-brand-600">{profile?.isAvailable ? 'Active' : 'Standby'}</p>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">Current Status</p>
         </div>
       </div>
 

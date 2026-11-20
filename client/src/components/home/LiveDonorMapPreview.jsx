@@ -18,24 +18,24 @@ const LiveDonorMapPreview = () => {
   const [activeCity, setActiveCity] = useState(CITIES[0]);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden relative">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs overflow-hidden relative">
       <div className="flex flex-col lg:flex-row gap-8 items-center">
         {/* Left Interactive City List */}
-        <div className="w-full lg:w-1/2 space-y-5">
+        <div className="w-full lg:w-1/2 space-y-4">
           <div>
             <Badge variant="success" dot className="mb-2">
               City Coverage
             </Badge>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
               Donor Availability by City
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
               Select a city to check registered donors and active emergency requests.
             </p>
           </div>
 
           {/* Interactive City Chips */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {CITIES.map((c) => {
               const isSelected = activeCity.name === c.name;
               return (
@@ -43,14 +43,14 @@ const LiveDonorMapPreview = () => {
                   key={c.name}
                   type="button"
                   onClick={() => setActiveCity(c)}
-                  className={`p-3 rounded-2xl border text-left transition-all ${
+                  className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all ${
                     isSelected
-                      ? 'bg-brand-600 text-white border-brand-600 shadow-lg shadow-brand-500/25 ring-2 ring-brand-400/40'
-                      : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
+                      ? 'bg-brand-600 text-white border-brand-600 shadow-xs ring-2 ring-brand-400/40'
+                      : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
                   }`}
                 >
-                  <p className="text-xs font-bold leading-none">{c.name}</p>
-                  <p className={`text-[11px] mt-1.5 font-medium ${isSelected ? 'text-white/80' : 'text-slate-400'}`}>
+                  <p className="text-xs font-semibold leading-none">{c.name}</p>
+                  <p className={`text-[11px] mt-1 font-medium ${isSelected ? 'text-white/85' : 'text-slate-400'}`}>
                     {c.donors} Donors
                   </p>
                 </button>
@@ -59,18 +59,18 @@ const LiveDonorMapPreview = () => {
           </div>
 
           {/* City Live Snapshot Card */}
-          <div className="p-4 bg-slate-50 dark:bg-slate-850 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="p-3.5 bg-slate-50/80 dark:bg-slate-850/60 rounded-xl border border-slate-200/80 dark:border-slate-800 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-500">Selected City:</span>
-              <span className="font-bold text-slate-900 dark:text-white">{activeCity.name}</span>
+              <span className="font-medium text-slate-500">Selected City:</span>
+              <span className="font-semibold text-slate-900 dark:text-white">{activeCity.name}</span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-500">Active Donors on Standby:</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">{activeCity.donors} Donors</span>
+              <span className="font-medium text-slate-500">Active Donors on Standby:</span>
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">{activeCity.donors} Donors</span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-500">Emergency Requests in Progress:</span>
-              <span className="font-bold text-brand-600">{activeCity.activeReqs} Critical</span>
+              <span className="font-medium text-slate-500">Emergency Requests in Progress:</span>
+              <span className="font-semibold text-brand-600">{activeCity.activeReqs} Critical</span>
             </div>
           </div>
 

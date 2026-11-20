@@ -58,10 +58,10 @@ const DonorEligibilityQuiz = () => {
   const isEligible = QUESTIONS.every((q) => answers[q.id] === q.positiveAnswer);
 
   return (
-    <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
+    <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-sm relative overflow-hidden">
       {/* Decorative ambient elements */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-brand-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-0 w-64 h-64 bg-brand-600/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-2xl mx-auto text-center">
         {!isFinished ? (
@@ -70,7 +70,7 @@ const DonorEligibilityQuiz = () => {
             <Badge variant="blood" dot className="mb-3">
               Eligibility Screening
             </Badge>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-1 text-white">
               Can You Donate Blood Today?
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 mb-6">
@@ -78,7 +78,7 @@ const DonorEligibilityQuiz = () => {
             </p>
 
             {/* Progress Bar */}
-            <div className="w-full bg-slate-800 rounded-full h-2 mb-8 overflow-hidden">
+            <div className="w-full bg-slate-800 rounded-full h-1.5 mb-6 overflow-hidden">
               <motion.div
                 className="bg-brand-600 h-full rounded-full"
                 animate={{ width: `${((currentStep + 1) / QUESTIONS.length) * 100}%` }}
@@ -90,11 +90,11 @@ const DonorEligibilityQuiz = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStep}
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 0, x: 15 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.2 }}
-                className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 sm:p-8 mb-6"
+                exit={{ opacity: 0, x: -15 }}
+                transition={{ duration: 0.15 }}
+                className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-5 sm:p-7 mb-6 text-center"
               >
                 <span className="text-xs font-bold uppercase tracking-wider text-brand-400 block mb-2">
                   Question {currentStep + 1} of {QUESTIONS.length}

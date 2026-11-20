@@ -219,17 +219,17 @@ const RequestDetails = () => {
       </div>
 
       {/* Main Ticket Banner */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-lg relative overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
         {/* Urgency Ambient Glow */}
         <div
-          className={`absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-20 ${
+          className={`absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-15 ${
             request.urgency === 'critical' ? 'bg-rose-600' :
             request.urgency === 'urgent' ? 'bg-amber-500' : 'bg-sky-500'
           }`}
         />
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 dark:border-slate-800 pb-8">
-          <div className="space-y-3">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 dark:border-slate-800 pb-6">
+          <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={request.urgency} dot>
                 {request.urgency.toUpperCase()} PRIORITY
@@ -244,26 +244,26 @@ const RequestDetails = () => {
               </Badge>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
               {request.patientName}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
-              <span>Posted by {request.requester?.name || 'Verified Requester'}</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <span>Posted by {request.requester?.name || 'Requester'}</span>
               <span>•</span>
               <span>{new Date(request.createdAt).toLocaleDateString()}</span>
             </p>
           </div>
 
           {/* Blood Group Display Hero */}
-          <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/80 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 self-start md:self-auto">
-            <div className="w-16 h-16 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-black text-3xl shadow-lg shadow-brand-500/30">
+          <div className="flex items-center gap-3.5 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 self-start md:self-auto">
+            <div className="w-14 h-14 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-2xl shadow-xs">
               {request.bloodGroup}
             </div>
             <div>
-              <p className="text-2xl font-black text-slate-900 dark:text-white leading-none">
+              <p className="text-xl font-bold text-slate-900 dark:text-white leading-none">
                 {request.unitsNeeded} Units
               </p>
-              <p className="text-xs font-semibold text-slate-500 mt-1">Needed Urgently</p>
+              <p className="text-xs font-medium text-slate-500 mt-1">Required</p>
             </div>
           </div>
         </div>

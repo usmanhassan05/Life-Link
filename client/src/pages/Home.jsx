@@ -135,29 +135,29 @@ const Home = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="mt-10 max-w-3xl mx-auto"
+            className="mt-8 max-w-3xl mx-auto"
           >
             <form
               onSubmit={handleHeroSearch}
-              className="p-2 sm:p-2.5 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-2"
+              className="p-1.5 sm:p-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl shadow-xs border border-slate-200/90 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-2 ring-1 ring-slate-950/5 dark:ring-white/5"
             >
-              <div className="flex-1 w-full flex items-center gap-2 px-3 py-2">
+              <div className="flex-1 w-full flex items-center gap-2 px-3.5 py-2">
                 <MapPin className="w-4 h-4 text-brand-600 shrink-0" />
                 <input
                   type="text"
-                  placeholder="Enter your city (e.g. Karachi, Lahore)..."
+                  placeholder="Enter city (e.g. Karachi, Lahore)..."
                   value={searchCity}
                   onChange={(e) => setSearchCity(e.target.value)}
-                  className="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-400 dark:text-white"
+                  className="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-900 dark:text-slate-100"
                 />
               </div>
 
-              <div className="w-full sm:w-auto flex items-center gap-2 border-t sm:border-t-0 sm:border-l border-slate-100 dark:border-slate-800 px-3 py-2">
+              <div className="w-full sm:w-auto flex items-center gap-2 border-t sm:border-t-0 sm:border-l border-slate-200/70 dark:border-slate-800 px-3.5 py-2">
                 <Droplet className="w-4 h-4 text-brand-600 shrink-0" />
                 <select
                   value={searchBloodGroup}
                   onChange={(e) => setSearchBloodGroup(e.target.value)}
-                  className="bg-transparent text-sm font-semibold focus:outline-none dark:text-white cursor-pointer"
+                  className="bg-transparent text-sm font-medium focus:outline-none text-slate-800 dark:text-slate-200 cursor-pointer pr-2"
                 >
                   <option value="All" className="dark:bg-slate-900">All Blood Types</option>
                   {BLOOD_GROUPS.map((bg) => (
@@ -212,28 +212,28 @@ const Home = () => {
           </div>
 
           {/* Hero Live Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
-            <div className="p-4 bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
-              <p className="text-3xl font-black text-brand-600">3,200+</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-12 pt-8 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div className="p-4 bg-white/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 text-center shadow-xs">
+              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-600">3,200+</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                 Verified Donors
               </p>
             </div>
-            <div className="p-4 bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
-              <p className="text-3xl font-black text-slate-900 dark:text-white">1,840+</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
+            <div className="p-4 bg-white/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 text-center shadow-xs">
+              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">1,840+</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                 Fulfilled Requests
               </p>
             </div>
-            <div className="p-4 bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
-              <p className="text-3xl font-black text-emerald-600">14 min</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
-                Avg Match Time
+            <div className="p-4 bg-white/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 text-center shadow-xs">
+              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-600">14 min</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
+                Avg Response Time
               </p>
             </div>
-            <div className="p-4 bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-center">
-              <p className="text-3xl font-black text-slate-900 dark:text-white">35+</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
+            <div className="p-4 bg-white/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 text-center shadow-xs">
+              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">35+</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
                 Cities Covered
               </p>
             </div>
@@ -270,24 +270,24 @@ const Home = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {STEPS.map((s) => {
             const Icon = s.icon;
             return (
               <div
                 key={s.step}
-                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform"
+                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-1 transition-all"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl font-black text-slate-300 dark:text-slate-700">
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="text-2xl font-extrabold text-slate-300 dark:text-slate-700">
                       {s.step}
                     </span>
-                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-tr ${s.color} text-white flex items-center justify-center shadow-md`}>
-                      <Icon className="w-6 h-6" />
+                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${s.color} text-white flex items-center justify-center shadow-xs`}>
+                      <Icon className="w-5 h-5" />
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
                     {s.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -295,7 +295,7 @@ const Home = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 text-xs font-semibold text-brand-600">
+                <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-1.5 text-xs font-semibold text-brand-600">
                   <span>Explore step</span>
                   <ChevronRight className="w-4 h-4" />
                 </div>
@@ -320,16 +320,16 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {TESTIMONIALS.map((t, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between"
+                className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between"
               >
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic">
                   "{t.quote}"
                 </p>
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-bold text-slate-900 dark:text-white">
                       {t.author}
@@ -338,7 +338,7 @@ const Home = () => {
                       {t.role} • {t.location}
                     </p>
                   </div>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 </div>
               </div>
             ))}

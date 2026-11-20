@@ -12,11 +12,11 @@ const RECENT_TICKER_ITEMS = [
 
 const EmergencyTicker = () => {
   return (
-    <div className="w-full bg-slate-900 text-white border-y border-slate-800 text-xs overflow-hidden py-2 px-4 shadow-inner">
+    <div className="w-full bg-slate-950 text-slate-200 border-b border-slate-800/80 text-xs overflow-hidden py-1.5 px-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Ticker Tag */}
-        <div className="flex items-center gap-2 shrink-0 bg-brand-600/90 text-white font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider text-[10px] shadow-sm shadow-brand-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+        <div className="flex items-center gap-1.5 shrink-0 bg-brand-600/90 text-white font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider text-[10px] shadow-2xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
           <span>Live Dispatch</span>
         </div>
 

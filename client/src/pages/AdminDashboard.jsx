@@ -179,7 +179,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* High-level KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         {[
           { value: totals.totalDonors || 0, label: 'Total Donors', color: 'text-brand-600' },
           { value: totals.availableDonors || 0, label: 'Available Now', color: 'text-emerald-600' },
@@ -190,12 +190,12 @@ const AdminDashboard = () => {
         ].map((kpi, i) => (
           <motion.div
             key={i}
-            whileHover={{ y: -4, scale: 1.03 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-            className="p-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 text-center cursor-default transition-shadow"
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.15 }}
+            className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-all"
           >
-            <p className={`text-2xl sm:text-3xl font-black ${kpi.color}`}>{kpi.value}</p>
-            <p className="text-[11px] text-slate-500 font-bold uppercase mt-1">{kpi.label}</p>
+            <p className={`text-xl sm:text-2xl font-extrabold ${kpi.color}`}>{kpi.value}</p>
+            <p className="text-[11px] text-slate-500 font-semibold uppercase mt-0.5">{kpi.label}</p>
           </motion.div>
         ))}
       </div>
