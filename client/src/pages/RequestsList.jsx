@@ -74,13 +74,13 @@ const RequestsList = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <Badge variant="critical" dot className="mb-2">
-            Active Emergency Queue
+            Hospital Requests
           </Badge>
           <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             Emergency Blood Requests
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Browse and respond to verified urgent blood requests in hospitals near you.
+            View open blood requests from hospitals in your area.
           </p>
         </div>
 

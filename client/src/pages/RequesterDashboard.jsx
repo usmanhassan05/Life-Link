@@ -62,19 +62,19 @@ const RequesterDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <Badge variant="blood" dot className="mb-2">
-            Emergency Requester Console
+            Requester Dashboard
           </Badge>
           <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             My Blood Requests
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Track donor responses in real-time, view verified contact numbers, and manage ticket status.
+            Track responses, view donor phone numbers, and manage request status.
           </p>
         </div>
 
         <Link to="/requests/create">
           <Button size="md" variant="primary" icon={PlusCircle}>
-            Create New Blood Ticket
+            Create Blood Request
           </Button>
         </Link>
       </div>
@@ -110,14 +110,14 @@ const RequesterDashboard = () => {
             <div className="w-16 h-16 rounded-3xl bg-brand-50 dark:bg-brand-950 text-brand-600 flex items-center justify-center mx-auto">
               <BellRing className="w-8 h-8" />
             </div>
-            <h4 className="text-xl font-bold">You Haven't Posted Any Requests Yet</h4>
+            <h4 className="text-xl font-bold">No Requests Posted</h4>
             <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-              If a loved one or hospital patient needs blood urgently, create a verified ticket to alert compatible voluntary donors within minutes.
+              Create a request to alert compatible voluntary donors in your area.
             </p>
             <div className="pt-2">
               <Link to="/requests/create">
                 <Button size="md" variant="primary">
-                  Create First Emergency Ticket
+                  Create Blood Request
                 </Button>
               </Link>
             </div>

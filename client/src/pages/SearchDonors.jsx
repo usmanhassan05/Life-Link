@@ -143,13 +143,13 @@ const SearchDonors = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <Badge variant="blood" dot className="mb-2">
-            Verified Voluntary Network
+            Voluntary Donors
           </Badge>
           <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             Find Blood Donors
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Search active donors by blood type compatibility, city, or live GPS proximity radius.
+            Search donors by blood group, city, or distance.
           </p>
         </div>
 

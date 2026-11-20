@@ -167,13 +167,13 @@ const AdminDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
           <Badge variant="critical" dot className="mb-2">
-            Super Admin Control Center
+            Admin Console
           </Badge>
           <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             Platform Operations & Analytics
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Real-time emergency fulfillment metrics, user audit directory, and live dispatch oversight.
+            Overview of registered donors, active requests, and transfusion records.
           </p>
         </div>
       </div>
@@ -211,7 +211,7 @@ const AdminDashboard = () => {
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>Analytics & Trends</span>
+          <span>Analytics</span>
         </button>
 
         <button
@@ -223,7 +223,7 @@ const AdminDashboard = () => {
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>User Directory ({usersPagination.total})</span>
+          <span>Users ({usersPagination.total})</span>
         </button>
 
         <button
@@ -235,7 +235,7 @@ const AdminDashboard = () => {
           }`}
         >
           <BellRing className="w-4 h-4" />
-          <span>All Tickets ({requestsPagination.total})</span>
+          <span>Requests ({requestsPagination.total})</span>
         </button>
 
         <button
@@ -247,7 +247,7 @@ const AdminDashboard = () => {
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>Emergency Audit Log</span>
+          <span>Audit Log</span>
         </button>
       </div>
 
