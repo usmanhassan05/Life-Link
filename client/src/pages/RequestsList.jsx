@@ -76,7 +76,7 @@ const RequestsList = () => {
           <Badge variant="critical" dot className="mb-2">
             Hospital Requests
           </Badge>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
             Emergency Blood Requests
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -96,7 +96,7 @@ const RequestsList = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Blood Group */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Blood Group
             </label>
             <select
@@ -116,7 +116,7 @@ const RequestsList = () => {
 
           {/* City */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               City
             </label>
             <div className="relative">
@@ -136,7 +136,7 @@ const RequestsList = () => {
 
           {/* Urgency */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Urgency Tier
             </label>
             <select
@@ -156,7 +156,7 @@ const RequestsList = () => {
 
           {/* Status */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Status
             </label>
             <select
@@ -178,7 +178,7 @@ const RequestsList = () => {
 
       {/* Requests Feed */}
       <div>
-        <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">
+        <p className="text-xs font-bold text-slate-500 mb-4">
           {loading ? 'Fetching emergency requests...' : `Displaying ${requests.length} of ${pagination.total} Tickets`}
         </p>
 
@@ -223,7 +223,7 @@ const RequestsList = () => {
                 <div>
                   {/* Top Bar: Urgency & Blood Type */}
                   <div className="flex items-start justify-between gap-2 mb-4">
-                    <div className="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-black text-2xl shadow-lg shadow-brand-500/25">
+                    <div className="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-semibold text-2xl">
                       {req.bloodGroup}
                     </div>
 

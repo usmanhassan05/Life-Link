@@ -64,7 +64,7 @@ const RequesterDashboard = () => {
           <Badge variant="blood" dot className="mb-2">
             Requester Dashboard
           </Badge>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
             My Blood Requests
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -91,9 +91,9 @@ const RequesterDashboard = () => {
             key={i}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.15 }}
-            className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-all"
+            className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-colors duration-150"
           >
-            <p className={`text-2xl sm:text-3xl font-extrabold ${stat.color}`}>{stat.value}</p>
+            <p className={`text-2xl sm:text-3xl font-semibold ${stat.color}`}>{stat.value}</p>
             <p className="text-xs text-slate-500 font-medium mt-0.5">{stat.label}</p>
           </motion.div>
         ))}
@@ -129,7 +129,7 @@ const RequesterDashboard = () => {
                 key={req._id}
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.15 }}
-                className="p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-default"
+                className="p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-150 cursor-default"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-brand-600 text-white font-bold text-xl flex items-center justify-center shadow-xs shrink-0">

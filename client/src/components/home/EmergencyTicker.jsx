@@ -15,9 +15,9 @@ const EmergencyTicker = () => {
     <div className="w-full bg-slate-950 text-slate-200 border-b border-slate-800/80 text-xs overflow-hidden py-1.5 px-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Ticker Tag */}
-        <div className="flex items-center gap-1.5 shrink-0 bg-brand-600/90 text-white font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider text-[10px] shadow-2xs">
+        <div className="flex items-center gap-1.5 shrink-0 bg-brand-600 text-white font-medium px-2 py-0.5 rounded text-[11px]">
           <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-          <span>Live Dispatch</span>
+          <span>Live dispatch</span>
         </div>
 
         {/* Marquee Stream */}
@@ -30,7 +30,7 @@ const EmergencyTicker = () => {
             {[...RECENT_TICKER_ITEMS, ...RECENT_TICKER_ITEMS].map((item, idx) => (
               <div key={idx} className="flex items-center gap-2 text-slate-300">
                 <span className={`w-2 h-2 rounded-full ${
-                  item.type === 'critical' ? 'bg-rose-500 animate-ping' :
+                  item.type === 'critical' ? 'bg-rose-500' :
                   item.type === 'urgent' ? 'bg-amber-400' : 'bg-emerald-400'
                 }`} />
                 <span className="font-semibold text-white">{item.text}</span>

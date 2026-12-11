@@ -68,20 +68,13 @@ const Navbar = () => {
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+        <Link to="/" className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center text-white">
             <HeartHandshake className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                Life<span className="text-brand-600">Link</span>
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 px-1.5 py-0.5 rounded border border-brand-200/80 dark:border-brand-900/60">
-                24/7
-              </span>
-            </div>
-          </div>
+          <span className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
+            Life<span className="text-brand-600">Link</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -229,10 +222,10 @@ const Navbar = () => {
                   {user?.name?.slice(0, 2) || 'U'}
                 </div>
                 <div className="hidden lg:block text-left">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white leading-none">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white leading-none">
                     {user?.name?.split(' ')[0]}
                   </p>
-                  <p className="text-[10px] text-slate-400 uppercase tracking-wider capitalize">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 capitalize mt-0.5">
                     {user?.role}
                   </p>
                 </div>
@@ -290,15 +283,16 @@ const Navbar = () => {
               )}
             </div>
           ) : (
-            <div className="hidden sm:flex items-center gap-2">
-              <Link to="/login">
-                <Button size="sm" variant="ghost">
-                  Log In
-                </Button>
+            <div className="hidden sm:flex items-center gap-3">
+              <Link
+                to="/login"
+                className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors px-2 py-1"
+              >
+                Log in
               </Link>
               <Link to="/register">
                 <Button size="sm" variant="secondary">
-                  Join as Donor
+                  Join as donor
                 </Button>
               </Link>
             </div>

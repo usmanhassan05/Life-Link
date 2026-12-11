@@ -18,6 +18,7 @@ const donorRoutes = require('./routes/donorRoutes');
 const requestRoutes = require('./routes/requestRoutes');
 const responseRoutes = require('./routes/responseRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 // Initialize Express & HTTP Server
 const app = express();
@@ -89,6 +90,7 @@ app.use('/api/donors', donorRoutes);
 app.use('/api/requests', requestRoutes);
 app.use('/api/responses', responseRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/ai', aiRoutes);
 
 // 404 Route Handler for undefined endpoints
 app.use((req, res, next) => {

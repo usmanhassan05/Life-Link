@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 const Card = ({
   children,
@@ -8,24 +7,18 @@ const Card = ({
   onClick,
   ...props
 }) => {
-  const Component = hoverEffect ? motion.div : 'div';
-  const motionProps = hoverEffect
-    ? {
-        whileHover: { y: -2, transition: { duration: 0.15, ease: 'easeOut' } },
-        whileTap: onClick ? { scale: 0.99 } : undefined,
-        className: `cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all ${className}`
-      }
-    : { className };
+  const hoverStyles = hoverEffect
+    ? 'cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-150'
+    : '';
 
   return (
-    <Component
+    <div
       onClick={onClick}
-      className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs transition-all ${className}`}
-      {...motionProps}
+      className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs ${hoverStyles} ${className}`}
       {...props}
     >
       {children}
-    </Component>
+    </div>
   );
 };
 

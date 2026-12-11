@@ -27,7 +27,7 @@ const NotFound           = lazy(() => import('./pages/NotFound'));
 const PageLoader = () => (
   <div className="min-h-[70vh] flex flex-col items-center justify-center gap-3">
     <Spinner size="lg" className="text-brand-600" />
-    <p className="text-xs text-slate-400 font-medium animate-pulse">Loading page...</p>
+    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Loading page</p>
   </div>
 );
 

@@ -22,7 +22,7 @@ const Input = forwardRef(({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5"
+          className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
         >
           {label}
         </label>
@@ -40,7 +40,7 @@ const Input = forwardRef(({
           id={inputId}
           name={name}
           type={effectiveType}
-          className={`w-full rounded-xl border bg-white dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 text-sm transition-all duration-150 py-2.5 
+          className={`w-full rounded-lg border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm transition-[border-color,box-shadow] duration-150 py-2.5 
             ${Icon ? 'pl-10' : 'pl-3.5'} 
             ${isPassword ? 'pr-10' : 'pr-3.5'} 
             ${error

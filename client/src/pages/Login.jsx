@@ -54,7 +54,7 @@ const Login = () => {
             <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
               <HeartHandshake className="w-6 h-6 text-brand-300" />
             </div>
-            <span className="text-2xl font-black tracking-tight">
+            <span className="text-2xl font-semibold tracking-tight">
               Life<span className="text-brand-300">Link</span>
             </span>
           </Link>
@@ -66,10 +66,10 @@ const Login = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-3 py-1 rounded-full bg-brand-500/30 border border-brand-400/40 text-xs font-semibold uppercase tracking-wider mb-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-brand-500/30 border border-brand-400/40 text-xs font-semibold mb-4">
               Emergency Donor Network
             </span>
-            <h1 className="text-4xl font-extrabold tracking-tight leading-tight">
+            <h1 className="text-4xl font-semibold tracking-tight leading-tight">
               Direct Blood Donor Coordination
             </h1>
             <p className="text-brand-100 text-sm mt-3 leading-relaxed">
@@ -80,15 +80,15 @@ const Login = () => {
           {/* Social Proof Stats */}
           <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
             <div>
-              <p className="text-2xl font-black">2,400+</p>
+              <p className="text-2xl font-semibold">2,400+</p>
               <p className="text-xs text-brand-200">Active Donors</p>
             </div>
             <div>
-              <p className="text-2xl font-black">&lt; 15 min</p>
+              <p className="text-2xl font-semibold">&lt; 15 min</p>
               <p className="text-xs text-brand-200">Avg. Response</p>
             </div>
             <div>
-              <p className="text-2xl font-black">100%</p>
+              <p className="text-2xl font-semibold">100%</p>
               <p className="text-xs text-brand-200">Voluntary & Free</p>
             </div>
           </div>
@@ -112,8 +112,8 @@ const Login = () => {
         >
           {/* Header */}
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Welcome Back
+            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
+              Sign in to LifeLink
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
               Sign in to manage your donor availability or track blood requests.

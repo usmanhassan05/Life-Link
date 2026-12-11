@@ -8,15 +8,15 @@ const Footer = () => {
       {/* Emergency Helpline Strip */}
       <div className="bg-brand-600 text-white py-3 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs sm:text-sm">
-          <div className="flex items-center gap-2 font-semibold">
-            <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-            <span>Emergency Blood Helpline: Need immediate support?</span>
+          <div className="flex items-center gap-2 font-medium">
+            <span className="w-2 h-2 rounded-full bg-white" />
+            <span>Emergency blood helpline: immediate support</span>
           </div>
           <a
             href="tel:1122"
-            className="inline-flex items-center gap-1.5 font-bold underline hover:text-brand-100 transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold underline hover:text-brand-100 transition-colors"
           >
-            <PhoneCall className="w-4 h-4" /> Call 1122 / 911 (24/7 National Emergency)
+            <PhoneCall className="w-4 h-4" /> Call 1122 / 911
           </a>
         </div>
       </div>
@@ -26,10 +26,10 @@ const Footer = () => {
           {/* Brand Col */}
           <div className="space-y-4 md:col-span-1">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+              <div className="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center text-white">
                 <HeartHandshake className="w-5 h-5" />
               </div>
-              <span className="text-xl font-black text-slate-900 dark:text-white">
+              <span className="text-lg font-semibold text-slate-900 dark:text-white">
                 Life<span className="text-brand-600">Link</span>
               </span>
             </Link>
@@ -44,7 +44,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
+            <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-4">
               Explore
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
@@ -73,8 +73,8 @@ const Footer = () => {
 
           {/* Blood Compatibility Facts */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
-              Universal Donors
+            <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-4">
+              Universal donors
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
               <li className="flex items-center gap-2">
@@ -100,8 +100,8 @@ const Footer = () => {
 
           {/* Trust & Safety */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
-              Privacy & Trust
+            <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-4">
+              Privacy & trust
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
               Donor contact details are protected and only released to verified requesters once a donor explicitly accepts a request.

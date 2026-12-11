@@ -271,7 +271,7 @@ const RequestDetails = () => {
         {/* Key Metrics Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-6 border-b border-slate-100 dark:border-slate-800">
           <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+            <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
               <Hospital className="w-3.5 h-3.5 text-brand-600" /> Hospital
             </span>
             <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
@@ -280,7 +280,7 @@ const RequestDetails = () => {
           </div>
 
           <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+            <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-brand-600" /> City
             </span>
             <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -289,7 +289,7 @@ const RequestDetails = () => {
           </div>
 
           <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+            <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-brand-600" /> Needed By
             </span>
             <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -298,7 +298,7 @@ const RequestDetails = () => {
           </div>
 
           <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+            <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Donors Accepted
             </span>
             <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
@@ -310,7 +310,7 @@ const RequestDetails = () => {
         {/* Clinical Note */}
         {request.note && (
           <div className="pt-6">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+            <h4 className="text-xs font-bold text-slate-400 mb-1">
               Clinical Instructions / Note
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 leading-relaxed">
@@ -328,7 +328,7 @@ const RequestDetails = () => {
                   <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
                   <div>
                     <h4 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
-                      You Have Accepted This Emergency Request!
+                      Request accepted
                     </h4>
                     <p className="text-xs text-emerald-700 dark:text-emerald-300">
                       The requester has been notified and sent your contact details to coordinate hospital arrival.
@@ -424,7 +424,7 @@ const RequestDetails = () => {
               <Badge variant="success" dot className="mb-1">
                 Verified Requester Console
               </Badge>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
                 Donor Responses ({responses.length})
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -455,7 +455,7 @@ const RequestDetails = () => {
                 return (
                   <div
                     key={resp._id}
-                    className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all ${
+                    className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-150 ${
                       isAccepted
                         ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800'
                         : 'bg-slate-50 dark:bg-slate-850 border-slate-200 dark:border-slate-800'
@@ -524,7 +524,7 @@ const RequestDetails = () => {
           </p>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <label className="text-xs font-bold text-slate-500">
               Select Which Donor Donated (Optional)
             </label>
             <select
@@ -544,7 +544,7 @@ const RequestDetails = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <label className="text-xs font-bold text-slate-500">
               Units Donated
             </label>
             <input

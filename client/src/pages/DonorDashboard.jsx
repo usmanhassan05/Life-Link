@@ -190,7 +190,7 @@ const DonorDashboard = () => {
                 type="button"
                 onClick={handleToggleAvailability}
                 disabled={togglingAvailability}
-                className={`w-11 h-6 rounded-full transition-all relative focus:outline-none cursor-pointer ${
+                className={`w-11 h-6 rounded-full transition-colors duration-150 relative focus:outline-none cursor-pointer ${
                   profile?.isAvailable ? 'bg-emerald-500 shadow-2xs' : 'bg-slate-300 dark:bg-slate-700'
                 }`}
               >
@@ -208,19 +208,19 @@ const DonorDashboard = () => {
       {/* 2. Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
-          <p className="text-2xl sm:text-3xl font-extrabold text-brand-600">{acceptedResponses.length}</p>
+          <p className="text-2xl sm:text-3xl font-semibold text-brand-600">{acceptedResponses.length}</p>
           <p className="text-xs text-slate-500 font-medium mt-0.5">Accepted Requests</p>
         </div>
         <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
-          <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600">{acceptedResponses.length * 3}</p>
+          <p className="text-2xl sm:text-3xl font-semibold text-emerald-600">{acceptedResponses.length * 3}</p>
           <p className="text-xs text-slate-500 font-medium mt-0.5">Donation Impact</p>
         </div>
         <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
-          <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{matchingAlerts.length}</p>
+          <p className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">{matchingAlerts.length}</p>
           <p className="text-xs text-slate-500 font-medium mt-0.5">Live City Alerts</p>
         </div>
         <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center">
-          <p className="text-2xl sm:text-3xl font-extrabold text-brand-600">{profile?.isAvailable ? 'Active' : 'Standby'}</p>
+          <p className="text-2xl sm:text-3xl font-semibold text-brand-600">{profile?.isAvailable ? 'Active' : 'Standby'}</p>
           <p className="text-xs text-slate-500 font-medium mt-0.5">Current Status</p>
         </div>
       </div>
@@ -229,7 +229,7 @@ const DonorDashboard = () => {
       <div className="flex border-b border-slate-200 dark:border-slate-800 gap-2">
         <button
           onClick={() => setActiveTab('alerts')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 cursor-pointer ${
             activeTab === 'alerts'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -241,7 +241,7 @@ const DonorDashboard = () => {
 
         <button
           onClick={() => setActiveTab('history')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 cursor-pointer ${
             activeTab === 'history'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -253,7 +253,7 @@ const DonorDashboard = () => {
 
         <button
           onClick={() => setActiveTab('profile')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 cursor-pointer ${
             activeTab === 'profile'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -274,7 +274,7 @@ const DonorDashboard = () => {
                 <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
                 <h3 className="text-lg font-bold">No Urgent Tickets in {profile?.city} Right Now</h3>
                 <p className="text-xs text-slate-500 max-w-md mx-auto">
-                  You are all set! When an emergency matching your {profile?.bloodGroup} blood group is posted in your area, you will receive a real-time notification immediately.
+                  You are on standby. When an emergency matching your {profile?.bloodGroup} blood group is posted in your area, you will receive a real-time notification immediately.
                 </p>
               </div>
             ) : (
@@ -282,7 +282,7 @@ const DonorDashboard = () => {
                 {matchingAlerts.map((req) => (
                   <Card key={req._id} hoverEffect className="p-6 space-y-4 hover-lift">
                     <div className="flex items-start justify-between">
-                      <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-black text-xl shadow-md">
+                      <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-semibold text-xl shadow-md">
                         {req.bloodGroup}
                       </div>
                       <Badge variant={req.urgency} dot>
@@ -328,7 +328,7 @@ const DonorDashboard = () => {
                 {myResponses.map((r) => (
                   <div
                     key={r._id}
-                    className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-400 hover:shadow-sm transition-all"
+                    className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-slate-400 hover:shadow-sm transition-colors duration-150"
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -396,7 +396,7 @@ const DonorDashboard = () => {
               />
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <label className="text-xs font-semibold text-slate-500">
                   Blood Group
                 </label>
                 <select

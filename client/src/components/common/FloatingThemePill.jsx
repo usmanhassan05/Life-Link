@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Palette, Sun, Moon, Sparkles } from 'lucide-react';
+import { Palette, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
 const FloatingThemePill = () => {
@@ -17,8 +17,8 @@ const FloatingThemePill = () => {
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
             className="mb-3 p-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col gap-2.5"
           >
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1">
-              <span>Theme Colors</span>
+            <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400 px-1">
+              <span>Theme colors</span>
               <button
                 onClick={toggleTheme}
                 className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"
@@ -34,8 +34,8 @@ const FloatingThemePill = () => {
                   key={item.id}
                   onClick={() => setAccent(item.id)}
                   title={`${item.name} (${item.desc})`}
-                  className={`w-7 h-7 rounded-full transition-transform flex items-center justify-center ${
-                    accent === item.id ? 'scale-110 ring-2 ring-offset-2 ring-brand-500' : 'hover:scale-105 opacity-80'
+                  className={`w-7 h-7 rounded-full transition-opacity flex items-center justify-center ${
+                    accent === item.id ? 'ring-2 ring-offset-2 ring-brand-500' : 'opacity-80 hover:opacity-100'
                   }`}
                   style={{ backgroundColor: item.hex }}
                 />
@@ -47,13 +47,12 @@ const FloatingThemePill = () => {
 
       {/* Floating Trigger Button */}
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        whileTap={{ scale: 0.96 }}
         onClick={() => setExpanded(!expanded)}
         aria-label="Theme settings"
-        className="w-12 h-12 rounded-full bg-brand-600 text-white shadow-xl shadow-brand-500/30 flex items-center justify-center hover:bg-brand-700 transition-colors border-2 border-white dark:border-slate-800"
+        className="w-12 h-12 rounded-full bg-brand-600 text-white shadow-md flex items-center justify-center hover:bg-brand-700 transition-colors border-2 border-white dark:border-slate-800"
       >
-        <Palette className="w-5 h-5 animate-pulse-subtle" />
+        <Palette className="w-5 h-5" />
       </motion.button>
     </div>
   );

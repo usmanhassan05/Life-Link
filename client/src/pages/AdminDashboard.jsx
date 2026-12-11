@@ -169,7 +169,7 @@ const AdminDashboard = () => {
           <Badge variant="critical" dot className="mb-2">
             Admin Console
           </Badge>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
             Platform Operations & Analytics
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -192,9 +192,9 @@ const AdminDashboard = () => {
             key={i}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.15 }}
-            className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-all"
+            className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-colors duration-150"
           >
-            <p className={`text-xl sm:text-2xl font-extrabold ${kpi.color}`}>{kpi.value}</p>
+            <p className={`text-xl sm:text-2xl font-semibold ${kpi.color}`}>{kpi.value}</p>
             <p className="text-[11px] text-slate-500 font-semibold uppercase mt-0.5">{kpi.label}</p>
           </motion.div>
         ))}
@@ -204,7 +204,7 @@ const AdminDashboard = () => {
       <div className="flex border-b border-slate-200 dark:border-slate-800 gap-2 overflow-x-auto">
         <button
           onClick={() => setActiveTab('overview')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'overview'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -216,7 +216,7 @@ const AdminDashboard = () => {
 
         <button
           onClick={() => setActiveTab('users')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'users'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -228,7 +228,7 @@ const AdminDashboard = () => {
 
         <button
           onClick={() => setActiveTab('requests')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'requests'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -240,7 +240,7 @@ const AdminDashboard = () => {
 
         <button
           onClick={() => setActiveTab('reports')}
-          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
+          className={`py-3 px-5 text-xs font-bold rounded-t-2xl border-b-2 transition-colors duration-150 flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'reports'
               ? 'border-brand-600 text-brand-600 bg-brand-50/50 dark:bg-brand-950/20'
               : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -358,7 +358,7 @@ const AdminDashboard = () => {
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-bold uppercase tracking-wider">
+                <thead className="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-bold">
                   <tr>
                     <th className="py-3 px-4">User</th>
                     <th className="py-3 px-4">Role</th>
@@ -387,7 +387,7 @@ const AdminDashboard = () => {
                         </td>
                         <td className="py-3 px-4">
                           {u.bloodGroup ? (
-                            <span className="font-extrabold px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 text-brand-600 border border-brand-200 dark:border-brand-900">
+                            <span className="font-semibold px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 text-brand-600 border border-brand-200 dark:border-brand-900">
                               {u.bloodGroup}
                             </span>
                           ) : (
@@ -415,7 +415,7 @@ const AdminDashboard = () => {
                               whileTap={{ scale: 0.9 }}
                               onClick={() => handleToggleBlock(u._id, u.isBlocked)}
                               title={u.isBlocked ? 'Unblock Account' : 'Block Account'}
-                              className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
+                              className={`p-1.5 rounded-lg border transition-colors duration-150 cursor-pointer ${
                                 u.isBlocked
                                   ? 'border-emerald-300 text-emerald-600 hover:bg-emerald-50 hover:shadow-md hover:shadow-emerald-100'
                                   : 'border-amber-300 text-amber-600 hover:bg-amber-50 hover:shadow-md hover:shadow-amber-100'
@@ -429,7 +429,7 @@ const AdminDashboard = () => {
                               whileTap={{ scale: 0.9 }}
                               onClick={() => handleDeleteUser(u._id, u.name)}
                               title="Delete Account"
-                              className="p-1.5 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 hover:shadow-md hover:shadow-rose-100 transition-all cursor-pointer"
+                              className="p-1.5 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 transition-colors duration-150 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </motion.button>
@@ -451,7 +451,7 @@ const AdminDashboard = () => {
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-bold uppercase tracking-wider">
+                <thead className="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-bold">
                   <tr>
                     <th className="py-3 px-4">Patient / Hospital</th>
                     <th className="py-3 px-4">Blood Type</th>
@@ -468,7 +468,7 @@ const AdminDashboard = () => {
                         <p className="font-bold text-slate-900 dark:text-white">{r.patientName}</p>
                         <p className="text-[11px] text-slate-400">🏥 {r.hospital}, {r.city}</p>
                       </td>
-                      <td className="py-3 px-4 font-black text-brand-600">
+                      <td className="py-3 px-4 font-semibold text-brand-600">
                         {r.bloodGroup} ({r.unitsNeeded} units)
                       </td>
                       <td className="py-3 px-4">

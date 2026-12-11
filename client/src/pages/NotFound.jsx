@@ -10,10 +10,10 @@ const NotFound = () => {
         <HeartCrack className="w-10 h-10" />
       </div>
 
-      <span className="text-brand-600 font-bold text-sm tracking-wider uppercase mb-1">
+      <span className="text-brand-600 font-bold text-sm mb-1">
         Error 404
       </span>
-      <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+      <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight">
         Page Not Found
       </h1>
       <p className="text-slate-500 dark:text-slate-400 text-sm max-w-md mt-2 mb-8">

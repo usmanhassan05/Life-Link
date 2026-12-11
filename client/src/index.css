@@ -98,34 +98,22 @@ button:disabled {
   cursor: not-allowed !important;
 }
 
-/* Premium Hover Micro-Interactions */
+/* Subtle Card Surface Transitions (no glow, no bounce) */
 .hover-lift {
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
 }
 
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-300);
 }
 
-.hover-glow {
-  transition: all 0.25s ease;
-}
-
-.hover-glow:hover {
-  box-shadow: 0 0 20px -3px var(--primary-500);
-}
-
-/* Custom Interactive Card Styles */
 .interactive-card {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
   cursor: pointer;
 }
 
 .interactive-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--primary-400) !important;
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--primary-500);
+  border-color: var(--primary-500) !important;
 }
 
 @layer base {
@@ -161,22 +149,12 @@ button:disabled {
 }
 
 .saas-card {
-  @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl transition-all duration-200;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  @apply bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl transition-colors duration-150;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
 }
 
 .saas-card:hover {
-  @apply border-slate-300 dark:border-slate-700 shadow-md;
-}
-
-/* Interactive Floating Glows */
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.08); }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
+  @apply border-slate-300 dark:border-slate-700;
 }
 
 /* Custom Scrollbar */

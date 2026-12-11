@@ -152,7 +152,7 @@ const CreateRequest = () => {
         <Badge variant="critical" dot>
           Emergency Blood Ticket
         </Badge>
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
           Create Emergency Blood Request
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -163,7 +163,7 @@ const CreateRequest = () => {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         {/* Step 1: Urgency Level Selector */}
         <div className="space-y-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <label className="block text-xs font-bold text-slate-500 dark:text-slate-400">
             1. Select Urgency Tier <span className="text-rose-500">*</span>
           </label>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -174,7 +174,7 @@ const CreateRequest = () => {
                   key={u.level}
                   type="button"
                   onClick={() => setUrgency(u.level)}
-                  className={`p-3.5 sm:p-4 rounded-xl border text-left cursor-pointer transition-all ${
+                  className={`p-3.5 sm:p-4 rounded-xl border text-left cursor-pointer transition-colors duration-150 ${
                     isSelected
                       ? `${u.color} shadow-xs ring-2 ring-brand-500/20`
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
@@ -204,7 +204,7 @@ const CreateRequest = () => {
           </h3>
 
           <div className="space-y-2">
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
               Required Blood Group <span className="text-rose-500">*</span>
             </label>
             <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
@@ -213,7 +213,7 @@ const CreateRequest = () => {
                   key={bg}
                   type="button"
                   onClick={() => setSelectedBloodGroup(bg)}
-                  className={`py-3 rounded-xl text-xs font-black border cursor-pointer transition-all hover:scale-105 active:scale-95 ${
+                  className={`py-3 rounded-xl text-xs font-semibold border cursor-pointer transition-colors duration-150 ${
                     selectedBloodGroup === bg
                       ? 'bg-brand-600 text-white border-brand-600 shadow-md shadow-brand-500/30 ring-2 ring-brand-400'
                       : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-brand-400'
@@ -303,7 +303,7 @@ const CreateRequest = () => {
                   key={c}
                   type="button"
                   onClick={() => setValue('city', c)}
-                  className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-slate-700 transition-all cursor-pointer hover:scale-105 active:scale-95"
+                  className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-slate-700 transition-colors duration-150 cursor-pointer"
                 >
                   {c}
                 </button>
@@ -337,7 +337,7 @@ const CreateRequest = () => {
 
         {/* Step 4: Additional Clinical Notes */}
         <Card className="space-y-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <label className="block text-xs font-bold text-slate-500 dark:text-slate-400">
             4. Clinical Notes / Instructions (Optional)
           </label>
           <textarea

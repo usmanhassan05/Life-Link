@@ -145,7 +145,7 @@ const SearchDonors = () => {
           <Badge variant="blood" dot className="mb-2">
             Voluntary Donors
           </Badge>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">
             Find Blood Donors
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -158,7 +158,7 @@ const SearchDonors = () => {
           <div className="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
             <button
               onClick={() => setViewMode('list')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors duration-150 ${
                 viewMode === 'list'
                   ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm scale-105'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -169,7 +169,7 @@ const SearchDonors = () => {
             </button>
             <button
               onClick={() => setViewMode('map')}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors duration-150 ${
                 viewMode === 'map'
                   ? 'bg-white dark:bg-slate-900 text-brand-600 shadow-sm scale-105'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -193,7 +193,7 @@ const SearchDonors = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Blood Group Filter */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Blood Group
             </label>
             <div className="relative">
@@ -217,7 +217,7 @@ const SearchDonors = () => {
 
           {/* City Filter */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               City / Region
             </label>
             <div className="relative">
@@ -238,7 +238,7 @@ const SearchDonors = () => {
           {/* GPS Proximity Radius Filter */}
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-slate-500 dark:text-slate-400">
                 Search Radius
               </span>
               <span className="font-bold text-brand-600">{radius} km</span>
@@ -304,7 +304,7 @@ const SearchDonors = () => {
                 key={c}
                 type="button"
                 onClick={() => setCity(c === 'All' ? '' : c)}
-                className={`text-[11px] px-2.5 py-0.5 rounded-lg border cursor-pointer transition-all hover:scale-105 active:scale-95 ${
+                className={`text-[11px] px-2.5 py-0.5 rounded-lg border cursor-pointer transition-colors duration-150 ${
                   (c === 'All' && !city) || city.toLowerCase() === c.toLowerCase()
                     ? 'bg-brand-600 text-white border-brand-600 font-semibold shadow-xs'
                     : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 hover:bg-slate-100'
@@ -320,7 +320,7 @@ const SearchDonors = () => {
       {/* 3. Results Section */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+          <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
             {loading ? 'Searching...' : `Found ${pagination.total} Matching Donors`}
           </p>
         </div>
@@ -365,7 +365,7 @@ const SearchDonors = () => {
                       <div className="p-2 space-y-2 min-w-[160px] text-slate-900">
                         <div className="flex items-center justify-between gap-2 border-b pb-1.5">
                           <span className="font-bold text-xs truncate">{donor.name}</span>
-                          <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-red-100 text-red-700">
+                          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-100 text-red-700">
                             {donor.bloodGroup}
                           </span>
                         </div>
@@ -452,7 +452,7 @@ const SearchDonors = () => {
                   <div>
                     {/* Header: Blood Badge & Availability Dot */}
                     <div className="flex items-start justify-between gap-2 mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/80 border border-brand-200 dark:border-brand-900 flex items-center justify-center text-brand-600 font-black text-xl shadow-sm">
+                      <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/80 border border-brand-200 dark:border-brand-900 flex items-center justify-center text-brand-600 font-semibold text-xl shadow-sm">
                         {donor.bloodGroup}
                       </div>
 

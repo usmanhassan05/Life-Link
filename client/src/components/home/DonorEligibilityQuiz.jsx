@@ -96,10 +96,10 @@ const DonorEligibilityQuiz = () => {
                 transition={{ duration: 0.15 }}
                 className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-5 sm:p-7 mb-6 text-center"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-400 block mb-2">
+                <span className="text-xs font-medium text-brand-400 block mb-2">
                   Question {currentStep + 1} of {QUESTIONS.length}
                 </span>
-                <h4 className="text-lg sm:text-xl font-bold mb-2">
+                <h4 className="text-lg sm:text-xl font-semibold mb-2">
                   {QUESTIONS[currentStep].question}
                 </h4>
                 <p className="text-xs text-slate-400 mb-6">
@@ -111,7 +111,7 @@ const DonorEligibilityQuiz = () => {
                   <button
                     type="button"
                     onClick={() => handleAnswer(true)}
-                    className="py-3 px-6 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white transition-all shadow-md shadow-emerald-600/30 flex items-center justify-center gap-2"
+                    className="py-3 px-6 rounded-lg font-medium text-sm bg-emerald-600 hover:bg-emerald-500 text-white transition-colors duration-150 flex items-center justify-center gap-2"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Yes</span>
@@ -120,7 +120,7 @@ const DonorEligibilityQuiz = () => {
                   <button
                     type="button"
                     onClick={() => handleAnswer(false)}
-                    className="py-3 px-6 rounded-xl font-bold text-sm bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-200 transition-all flex items-center justify-center gap-2"
+                    className="py-3 px-6 rounded-lg font-medium text-sm bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors duration-150 flex items-center justify-center gap-2"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>No</span>
@@ -138,10 +138,10 @@ const DonorEligibilityQuiz = () => {
           >
             {isEligible ? (
               <div className="space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
                   <Award className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-white">
+                <h3 className="text-2xl sm:text-3xl font-semibold text-white">
                   You Meet the Donor Eligibility Criteria
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
@@ -164,10 +164,10 @@ const DonorEligibilityQuiz = () => {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-500 text-amber-400 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/20">
+                <div className="w-16 h-16 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto">
                   <ShieldCheck className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-white">
+                <h3 className="text-2xl sm:text-3xl font-semibold text-white">
                   Temporary Cooldown / Safety Notice
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">

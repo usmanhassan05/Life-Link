@@ -66,9 +66,7 @@ const InteractiveBloodMatrix = () => {
   const matchedGroups = mode === 'donate' ? info.canGive : info.canReceive;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
-      {/* Background soft glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none" />
+    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 relative overflow-hidden">
 
       {/* Mode Switcher Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -84,28 +82,28 @@ const InteractiveBloodMatrix = () => {
           </p>
         </div>
 
-        <div className="flex p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl shrink-0 border border-slate-200/60 dark:border-slate-700/60">
+        <div className="flex p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg shrink-0 border border-slate-200/60 dark:border-slate-700/60">
           <button
             type="button"
             onClick={() => setMode('donate')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 ${
               mode === 'donate'
-                ? 'bg-brand-600 text-white shadow-xs'
+                ? 'bg-brand-600 text-white'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            I am a Donor
+            I am a donor
           </button>
           <button
             type="button"
             onClick={() => setMode('receive')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 ${
               mode === 'receive'
-                ? 'bg-brand-600 text-white shadow-xs'
+                ? 'bg-brand-600 text-white'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            I am a Recipient
+            I am a recipient
           </button>
         </div>
       </div>
@@ -115,20 +113,19 @@ const InteractiveBloodMatrix = () => {
         {ALL_GROUPS.map((bg) => {
           const isSelected = selectedGroup === bg;
           return (
-            <motion.button
+            <button
               key={bg}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              type="button"
               onClick={() => setSelectedGroup(bg)}
-              className={`p-3 rounded-xl text-center border transition-all ${
+              className={`p-3 rounded-xl text-center border transition-colors duration-150 ${
                 isSelected
-                  ? 'bg-brand-600 text-white border-brand-600 shadow-sm ring-2 ring-brand-400/40 ring-offset-2 dark:ring-offset-slate-900'
+                  ? 'bg-brand-600 text-white border-brand-600'
                   : 'bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               <Droplet className={`w-3.5 h-3.5 mx-auto mb-1 ${isSelected ? 'text-white' : 'text-brand-600'}`} />
-              <span className="text-sm sm:text-base font-bold block leading-none">{bg}</span>
-            </motion.button>
+              <span className="text-sm sm:text-base font-semibold block leading-none">{bg}</span>
+            </button>
           );
         })}
       </div>
@@ -147,7 +144,7 @@ const InteractiveBloodMatrix = () => {
             {/* Selected Group Details */}
             <div className="space-y-2 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 pb-4 lg:pb-0 lg:pr-6">
               <div className="flex items-center gap-2">
-                <span className="text-4xl font-black text-brand-600">{selectedGroup}</span>
+                <span className="text-4xl font-semibold tabular-nums text-brand-600">{selectedGroup}</span>
                 <Badge variant="blood" size="sm">
                   {info.rarity}
                 </Badge>
@@ -164,21 +161,19 @@ const InteractiveBloodMatrix = () => {
 
             {/* Matched Blood Groups Matrix */}
             <div className="lg:col-span-2 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                {mode === 'donate' ? 'Compatible Recipient Groups' : 'Compatible Donor Groups'}
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {mode === 'donate' ? 'Compatible recipient groups' : 'Compatible donor groups'}
               </span>
 
               <div className="flex flex-wrap gap-2">
                 {ALL_GROUPS.map((bg) => {
                   const isMatch = matchedGroups.includes(bg);
                   return (
-                    <motion.div
+                    <div
                       key={bg}
-                      animate={isMatch ? { scale: [1, 1.06, 1] } : { scale: 1 }}
-                      transition={{ duration: 0.3 }}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition-all ${
+                      className={`px-3.5 py-2 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors duration-150 ${
                         isMatch
-                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 shadow-sm'
+                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
                           : 'bg-slate-100 dark:bg-slate-800/40 text-slate-400 border-transparent opacity-40 line-through'
                       }`}
                     >
@@ -186,7 +181,7 @@ const InteractiveBloodMatrix = () => {
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       ) : null}
                       <span>{bg}</span>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>

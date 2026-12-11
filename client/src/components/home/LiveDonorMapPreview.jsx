@@ -81,34 +81,34 @@ const LiveDonorMapPreview = () => {
           </Link>
         </div>
 
-        {/* Right Radar Graphic with Animated Sonar Pulse */}
+        {/* Right Radar Graphic */}
         <div className="w-full lg:w-1/2 flex items-center justify-center p-4">
-          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-slate-950 flex items-center justify-center border-4 border-slate-800 shadow-2xl overflow-hidden">
-            {/* Animated Sonar Rings */}
-            <div className="absolute inset-0 rounded-full border border-brand-500/20 animate-ping" />
-            <div className="absolute inset-8 rounded-full border border-brand-500/30 animate-pulse" />
-            <div className="absolute inset-20 rounded-full border border-brand-500/40" />
+          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-slate-950 flex items-center justify-center border border-slate-800 overflow-hidden">
+            {/* Static Radar Rings */}
+            <div className="absolute inset-4 rounded-full border border-slate-800" />
+            <div className="absolute inset-12 rounded-full border border-slate-800/90" />
+            <div className="absolute inset-20 rounded-full border border-brand-500/30" />
 
             {/* Crosshair grid lines */}
-            <div className="absolute w-full h-[1px] bg-slate-800" />
-            <div className="absolute h-full w-[1px] bg-slate-800" />
+            <div className="absolute w-full h-[1px] bg-slate-800/80" />
+            <div className="absolute h-full w-[1px] bg-slate-800/80" />
 
             {/* Center City Radar Dot */}
             <div className="relative z-10 text-center">
-              <div className="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-brand-500/50">
-                <MapPin className="w-6 h-6 animate-bounce" />
+              <div className="w-11 h-11 rounded-full bg-brand-600 text-white flex items-center justify-center mx-auto">
+                <MapPin className="w-5 h-5" />
               </div>
-              <p className="text-white font-extrabold text-sm mt-2">{activeCity.name}</p>
-              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block">
-                {activeCity.donors} Active Donors
+              <p className="text-white font-semibold text-sm mt-2">{activeCity.name}</p>
+              <span className="text-xs text-emerald-400 font-medium tabular-nums block">
+                {activeCity.donors} active donors
               </span>
             </div>
 
-            {/* Floating Simulated Donor Dots */}
-            <div className="absolute top-12 left-16 w-3 h-3 rounded-full bg-emerald-400 shadow-sm animate-pulse" title="O+ Donor online" />
-            <div className="absolute top-20 right-14 w-2.5 h-2.5 rounded-full bg-brand-400 shadow-sm animate-ping" title="Emergency ticket active" />
-            <div className="absolute bottom-16 left-20 w-3 h-3 rounded-full bg-emerald-400 shadow-sm animate-pulse" title="A+ Donor online" />
-            <div className="absolute bottom-12 right-20 w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm animate-pulse" title="O- Donor online" />
+            {/* Simulated Donor Dots */}
+            <div className="absolute top-12 left-16 w-2.5 h-2.5 rounded-full bg-emerald-400" title="O+ Donor online" />
+            <div className="absolute top-20 right-14 w-2.5 h-2.5 rounded-full bg-brand-400" title="Emergency ticket active" />
+            <div className="absolute bottom-16 left-20 w-2.5 h-2.5 rounded-full bg-emerald-400" title="A+ Donor online" />
+            <div className="absolute bottom-12 right-20 w-2.5 h-2.5 rounded-full bg-emerald-400" title="O- Donor online" />
           </div>
         </div>
       </div>
