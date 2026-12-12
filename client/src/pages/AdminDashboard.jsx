@@ -188,15 +188,13 @@ const AdminDashboard = () => {
           { value: totals.openRequests || 0, label: 'Active Tickets', color: 'text-amber-500' },
           { value: `${totals.fulfillmentRate || 0}%`, label: 'Match Success', color: 'text-brand-600' },
         ].map((kpi, i) => (
-          <motion.div
+          <div
             key={i}
-            whileHover={{ y: -2 }}
-            transition={{ duration: 0.15 }}
             className="p-3.5 sm:p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs text-center cursor-default transition-colors duration-150"
           >
-            <p className={`text-xl sm:text-2xl font-semibold ${kpi.color}`}>{kpi.value}</p>
-            <p className="text-[11px] text-slate-500 font-semibold uppercase mt-0.5">{kpi.label}</p>
-          </motion.div>
+            <p className={`text-xl sm:text-2xl font-semibold tabular-nums ${kpi.color}`}>{kpi.value}</p>
+            <p className="text-[11px] text-slate-500 font-medium mt-0.5">{kpi.label}</p>
+          </div>
         ))}
       </div>
 
@@ -466,7 +464,7 @@ const AdminDashboard = () => {
                     <tr key={r._id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors cursor-default">
                       <td className="py-3 px-4">
                         <p className="font-bold text-slate-900 dark:text-white">{r.patientName}</p>
-                        <p className="text-[11px] text-slate-400">🏥 {r.hospital}, {r.city}</p>
+                        <p className="text-[11px] text-slate-400">{r.hospital}, {r.city}</p>
                       </td>
                       <td className="py-3 px-4 font-semibold text-brand-600">
                         {r.bloodGroup} ({r.unitsNeeded} units)
@@ -477,7 +475,7 @@ const AdminDashboard = () => {
                         </Badge>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="uppercase font-bold text-[10px]">
+                        <span className="capitalize font-medium text-[11px]">
                           {r.status}
                         </span>
                       </td>
