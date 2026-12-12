@@ -133,21 +133,7 @@ button:disabled {
   }
 }
 
-/* Glassmorphism & SaaS Card Primaries */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-}
-
-.dark .glass-panel {
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 41, 59, 0.8);
-}
-
+/* Card Primaries */
 .saas-card {
   @apply bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl transition-colors duration-150;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
