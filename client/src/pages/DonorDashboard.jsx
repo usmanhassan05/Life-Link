@@ -114,7 +114,7 @@ const DonorDashboard = () => {
       if (res.data.success) {
         setProfile((prev) => ({ ...prev, ...res.data.user }));
         updateUser({ ...user, ...res.data.user });
-        toast.success('Profile updated successfully!');
+        toast.success('Profile updated');
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to update profile');
@@ -154,7 +154,7 @@ const DonorDashboard = () => {
                 </Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                📍 {profile?.city} • Member since {new Date(profile?.createdAt || Date.now()).toLocaleDateString()}
+                {profile?.city} • Member since {new Date(profile?.createdAt || Date.now()).toLocaleDateString()}
               </p>
             </div>
           </div>
@@ -295,7 +295,7 @@ const DonorDashboard = () => {
                         {req.patientName}
                       </h4>
                       <p className="text-xs text-slate-500 mt-0.5 truncate">
-                        🏥 {req.hospital}, {req.city}
+                        {req.hospital}, {req.city}
                       </p>
                       <p className="text-xs font-bold text-brand-600 mt-2">
                         {req.unitsNeeded} Units Required
@@ -336,7 +336,7 @@ const DonorDashboard = () => {
                           Patient: {r.request?.patientName || 'Emergency Patient'}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                          className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${
                             r.status === 'accepted'
                               ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                               : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -346,7 +346,7 @@ const DonorDashboard = () => {
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 mt-1">
-                        🏥 {r.request?.hospital}, {r.request?.city} • Responded {new Date(r.respondedAt).toLocaleDateString()}
+                        {r.request?.hospital}, {r.request?.city} • Responded {new Date(r.respondedAt).toLocaleDateString()}
                       </p>
                     </div>
 
