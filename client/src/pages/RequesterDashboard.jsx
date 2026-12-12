@@ -155,7 +155,7 @@ const RequesterDashboard = () => {
                     </div>
 
                     <p className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-2.5">
-                      <span>🏥 {req.hospital}, {req.city}</span>
+                      <span>{req.hospital}, {req.city}</span>
                       <span>•</span>
                       <span>{req.unitsNeeded} Units</span>
                       <span>•</span>
