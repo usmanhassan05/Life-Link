@@ -44,11 +44,7 @@ const Login = () => {
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col lg:flex-row">
       {/* Left Visual Banner (Split-Screen) */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-brand-900 via-brand-700 to-slate-900 text-white p-12 flex-col justify-between relative overflow-hidden">
-        {/* Subtle decorative circles */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-brand-600/30 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="hidden lg:flex lg:w-1/2 bg-slate-900 text-white p-12 flex-col justify-between relative border-r border-slate-800">
         <div className="relative z-10">
           <Link to="/" className="inline-flex items-center gap-2 text-white">
             <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
