@@ -344,8 +344,8 @@ const SearchDonors = () => {
               {hasDetectedLocation && (
                 <Marker position={userLocation} icon={createUserLocationIcon()}>
                   <Popup>
-                    <div className="p-1 text-center font-bold text-xs">
-                      📍 Your GPS Location
+                    <div className="p-1 text-center font-semibold text-xs">
+                      Your GPS Location
                     </div>
                   </Popup>
                 </Marker>
@@ -370,7 +370,7 @@ const SearchDonors = () => {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-600">
-                          📍 {donor.city}
+                          {donor.city}
                         </p>
                         <p className="text-[11px] text-emerald-600 font-semibold">
                           {donor.isAvailable ? '● Available to Donate' : '○ Currently Unavailable'}
@@ -466,7 +466,7 @@ const SearchDonors = () => {
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              donor.isAvailable ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
+                              donor.isAvailable ? 'bg-emerald-500' : 'bg-slate-400'
                             }`}
                           />
                           {donor.isAvailable ? 'Available' : 'Busy'}
