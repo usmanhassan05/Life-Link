@@ -53,8 +53,8 @@ export const SocketProvider = ({ children }) => {
       const newNotif = {
         id: `alert-${Date.now()}`,
         type: 'emergency',
-        title: `🚨 Urgent ${alert.bloodGroup} Blood Needed!`,
-        message: `${alert.patientName} urgently needs ${alert.unitsNeeded} unit(s) at ${alert.hospital}, ${alert.city}.`,
+        title: `Urgent ${alert.bloodGroup} blood needed`,
+        message: `${alert.patientName} needs ${alert.unitsNeeded} unit(s) at ${alert.hospital}, ${alert.city}.`,
         link: `/requests/${alert.requestId}`,
         read: false,
         timestamp: new Date().toISOString()
@@ -64,7 +64,7 @@ export const SocketProvider = ({ children }) => {
 
       // Trigger high-priority toast
       toast.error(
-        `🚨 EMERGENCY: ${alert.bloodGroup} needed at ${alert.hospital}!`,
+        `Emergency: ${alert.bloodGroup} needed at ${alert.hospital}`,
         { autoClose: 10000 }
       );
     });
@@ -74,8 +74,8 @@ export const SocketProvider = ({ children }) => {
       const newNotif = {
         id: `accept-${Date.now()}`,
         type: 'accepted',
-        title: `✅ Donor Found for ${data.patientName}!`,
-        message: `${data.donor.name} (${data.donor.bloodGroup}) accepted! Phone: ${data.donor.phone}`,
+        title: `Donor found for ${data.patientName}`,
+        message: `${data.donor.name} (${data.donor.bloodGroup}) accepted. Phone: ${data.donor.phone}`,
         link: `/requests/${data.requestId}`,
         read: false,
         timestamp: new Date().toISOString()
@@ -84,7 +84,7 @@ export const SocketProvider = ({ children }) => {
       setNotifications((prev) => [newNotif, ...prev]);
 
       toast.success(
-        `✅ Donor Accepted! ${data.donor.name} is ready to donate for ${data.patientName}.`,
+        `Donor accepted: ${data.donor.name} is ready to donate for ${data.patientName}.`,
         { autoClose: 10000 }
       );
     });
