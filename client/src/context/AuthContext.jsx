@@ -74,7 +74,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.post('/auth/login', { email, password });
       if (res.data.success) {
         saveAuthData(res.data.token, res.data.user);
-        toast.success(`Welcome back, ${res.data.user.name}!`);
+        toast.success(`Signed in as ${res.data.user.name}`);
         return { success: true, user: res.data.user };
       }
       return { success: false, message: res.data.message };
@@ -91,7 +91,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.post('/auth/register', formData);
       if (res.data.success) {
         saveAuthData(res.data.token, res.data.user);
-        toast.success('Registration successful! Welcome to LifeLink.');
+        toast.success('Account created');
         return { success: true, user: res.data.user };
       }
       return { success: false, message: res.data.message };
