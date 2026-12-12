@@ -92,7 +92,7 @@ const RequestDetails = () => {
       const res = await api.post(`/responses/${id}/accept`);
       if (res.data.success) {
         setMyResponse('accepted');
-        toast.success('Thank you! You accepted this request. The requester has received your contact details.');
+        toast.success('Request accepted. The requester has received your contact details.');
         fetchRequestDetails();
       }
     } catch (err) {
@@ -142,7 +142,7 @@ const RequestDetails = () => {
         units: donatedUnits
       });
       if (res.data.success) {
-        toast.success('Blood request successfully fulfilled! Donation logged to history.');
+        toast.success('Blood request fulfilled and logged to donation history.');
         setFulfillModalOpen(false);
         fetchRequestDetails();
       }
@@ -220,14 +220,6 @@ const RequestDetails = () => {
 
       {/* Main Ticket Banner */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
-        {/* Urgency Ambient Glow */}
-        <div
-          className={`absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-15 ${
-            request.urgency === 'critical' ? 'bg-rose-600' :
-            request.urgency === 'urgent' ? 'bg-amber-500' : 'bg-sky-500'
-          }`}
-        />
-
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 dark:border-slate-800 pb-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -391,7 +383,7 @@ const RequestDetails = () => {
           <span>Hospital Location & Map Navigation</span>
         </h3>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          📍 {request.hospital}, {request.city}
+          {request.hospital}, {request.city}
         </p>
 
         <div className="w-full h-80 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden relative shadow-inner">
@@ -408,7 +400,7 @@ const RequestDetails = () => {
             <Marker position={hospitalCoords} icon={createHospitalMarkerIcon(request.urgency)}>
               <Popup>
                 <div className="text-xs p-1 font-bold text-slate-900">
-                  🏥 {request.hospital}
+                  {request.hospital}
                 </div>
               </Popup>
             </Marker>
@@ -471,7 +463,7 @@ const RequestDetails = () => {
                             {donor?.name}
                           </h4>
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                            className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${
                               isAccepted
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
                                 : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
