@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { MapPin, Users, Activity, Navigation, ExternalLink, ShieldCheck } from 'lucide-react';
+import { MapPin, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Button from '../common/Button';
-import Badge from '../common/Badge';
 
 const CITIES = [
   { name: 'Karachi', donors: 1240, activeReqs: 8, coords: '24.8607° N, 67.0011° E', topGroup: 'O+' },
@@ -18,24 +16,20 @@ const LiveDonorMapPreview = () => {
   const [activeCity, setActiveCity] = useState(CITIES[0]);
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs overflow-hidden relative">
-      <div className="flex flex-col lg:flex-row gap-8 items-center">
-        {/* Left Interactive City List */}
-        <div className="w-full lg:w-1/2 space-y-4">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left: City Selector */}
+        <div className="lg:col-span-7 space-y-5">
           <div>
-            <Badge variant="success" dot className="mb-2">
-              City Coverage
-            </Badge>
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-              Donor Availability by City
+            <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">
+              Donor availability by city
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              Select a city to check registered donors and active emergency requests.
+              Select a city to view registered donors and active emergency requests.
             </p>
           </div>
 
-          {/* Interactive City Chips */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {CITIES.map((c) => {
               const isSelected = activeCity.name === c.name;
               return (
@@ -43,73 +37,63 @@ const LiveDonorMapPreview = () => {
                   key={c.name}
                   type="button"
                   onClick={() => setActiveCity(c)}
-                  className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all ${
+                  className={`p-3 rounded-xl border text-left transition-colors duration-150 ${
                     isSelected
-                      ? 'bg-brand-600 text-white border-brand-600 shadow-xs ring-2 ring-brand-400/40'
+                      ? 'bg-brand-600 text-white border-brand-600'
                       : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
                   }`}
                 >
                   <p className="text-xs font-semibold leading-none">{c.name}</p>
-                  <p className={`text-[11px] mt-1 font-medium ${isSelected ? 'text-white/85' : 'text-slate-400'}`}>
-                    {c.donors} Donors
+                  <p className={`text-[11px] mt-1.5 font-medium tabular-nums ${isSelected ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'}`}>
+                    {c.donors} donors
                   </p>
                 </button>
               );
             })}
           </div>
-
-          {/* City Live Snapshot Card */}
-          <div className="p-3.5 bg-slate-50/80 dark:bg-slate-850/60 rounded-xl border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-500">Selected City:</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{activeCity.name}</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-500">Active Donors on Standby:</span>
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">{activeCity.donors} Donors</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-slate-500">Emergency Requests in Progress:</span>
-              <span className="font-semibold text-brand-600">{activeCity.activeReqs} Critical</span>
-            </div>
-          </div>
-
-          <Link to={`/donors?city=${encodeURIComponent(activeCity.name)}`}>
-            <Button size="md" variant="primary" icon={ExternalLink} className="w-full">
-              Explore All {activeCity.name} Donors on Map
-            </Button>
-          </Link>
         </div>
 
-        {/* Right Radar Graphic */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-4">
-          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-slate-950 flex items-center justify-center border border-slate-800 overflow-hidden">
-            {/* Static Radar Rings */}
-            <div className="absolute inset-4 rounded-full border border-slate-800" />
-            <div className="absolute inset-12 rounded-full border border-slate-800/90" />
-            <div className="absolute inset-20 rounded-full border border-brand-500/30" />
-
-            {/* Crosshair grid lines */}
-            <div className="absolute w-full h-[1px] bg-slate-800/80" />
-            <div className="absolute h-full w-[1px] bg-slate-800/80" />
-
-            {/* Center City Radar Dot */}
-            <div className="relative z-10 text-center">
-              <div className="w-11 h-11 rounded-full bg-brand-600 text-white flex items-center justify-center mx-auto">
-                <MapPin className="w-5 h-5" />
+        {/* Right: Selected City Details */}
+        <div className="lg:col-span-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4" />
               </div>
-              <p className="text-white font-semibold text-sm mt-2">{activeCity.name}</p>
-              <span className="text-xs text-emerald-400 font-medium tabular-nums block">
-                {activeCity.donors} active donors
+              <div>
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  {activeCity.name}
+                </h4>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  {activeCity.coords}
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-900/60 tabular-nums">
+              Top: {activeCity.topGroup}
+            </span>
+          </div>
+
+          <div className="space-y-2.5 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Registered donors</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                {activeCity.donors} donors
               </span>
             </div>
-
-            {/* Simulated Donor Dots */}
-            <div className="absolute top-12 left-16 w-2.5 h-2.5 rounded-full bg-emerald-400" title="O+ Donor online" />
-            <div className="absolute top-20 right-14 w-2.5 h-2.5 rounded-full bg-brand-400" title="Emergency ticket active" />
-            <div className="absolute bottom-16 left-20 w-2.5 h-2.5 rounded-full bg-emerald-400" title="A+ Donor online" />
-            <div className="absolute bottom-12 right-20 w-2.5 h-2.5 rounded-full bg-emerald-400" title="O- Donor online" />
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Open emergency requests</span>
+              <span className="font-semibold text-brand-600 dark:text-brand-400 tabular-nums">
+                {activeCity.activeReqs} active
+              </span>
+            </div>
           </div>
+
+          <Link to={`/donors?city=${encodeURIComponent(activeCity.name)}`} className="block pt-1">
+            <Button size="md" variant="primary" icon={ExternalLink} className="w-full">
+              View {activeCity.name} donors on map
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
