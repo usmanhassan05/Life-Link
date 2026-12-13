@@ -107,7 +107,7 @@ const CreateRequest = () => {
         const { latitude, longitude } = pos.coords;
         setHospitalCoords([latitude, longitude]);
         setDetectingLocation(false);
-        toast.success(`Location centered to current GPS!`);
+        toast.success('Location centered to current GPS');
       },
       (err) => {
         setDetectingLocation(false);
@@ -134,7 +134,7 @@ const CreateRequest = () => {
 
       const res = await api.post('/requests', payload);
       if (res.data.success) {
-        toast.success('Emergency ticket published! Matching donors are being alerted now.');
+        toast.success('Emergency ticket published. Matching donors are being alerted.');
         navigate(`/requests/${res.data.request._id}`);
       }
     } catch (err) {
@@ -312,7 +312,7 @@ const CreateRequest = () => {
           </div>
 
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            📍 Click anywhere on the map below to pinpoint the exact hospital reception/blood bank:
+            Click anywhere on the map below to pinpoint the exact hospital reception or blood bank.
           </p>
 
           {/* Leaflet Pin Picker Map */}
