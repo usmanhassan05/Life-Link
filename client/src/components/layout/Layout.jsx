@@ -2,7 +2,6 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import FloatingThemePill from '../common/FloatingThemePill';
 import FloatingAIChat from '../common/FloatingAIChat';
 
 const Layout = () => {
@@ -13,9 +12,7 @@ const Layout = () => {
         <Outlet />
       </main>
       <Footer />
-      {/* Floating AI Assistant & Theme Pill on all screens */}
       <FloatingAIChat />
-      <FloatingThemePill />
     </div>
   );
 };
