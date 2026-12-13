@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 @import "leaflet/dist/leaflet.css";
 @import "react-toastify/dist/ReactToastify.css";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Accent Palettes using CSS Custom Properties */
 :root {
