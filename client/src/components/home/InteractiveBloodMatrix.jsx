@@ -71,10 +71,7 @@ const InteractiveBloodMatrix = () => {
       {/* Mode Switcher Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <Badge variant="blood" dot className="mb-2">
-            Blood Compatibility
-          </Badge>
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight">
             Blood Type Compatibility
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
