@@ -145,11 +145,8 @@ const Navbar = () => {
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 flex h-4 w-4">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-4 w-4 bg-brand-600 text-[10px] font-bold text-white items-center justify-center">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </span>
+                <span className="absolute top-1 right-1 inline-flex rounded-full h-4 w-4 bg-brand-600 text-[10px] font-semibold text-white items-center justify-center tabular-nums">
+                  {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
             </button>
